@@ -285,11 +285,11 @@ function render() {
 }
 
 /* ==========================================================================
-   Step 0: Portal de Inicio (Selector de caso 1-11)
+   Step 0: Portal de Inicio (Selector de caso 1-12)
    ========================================================================== */
 
 function renderHome() {
-  const quickBtns = Array.from({ length: 11 }, (_, i) => i + 1)
+  const quickBtns = Array.from({ length: 12 }, (_, i) => i + 1)
     .map(n => `<button class="quick-case-btn" onclick="loadCase(${n})">Caso ${n}</button>`)
     .join("");
 
@@ -303,18 +303,18 @@ function renderHome() {
             <p>Simulador guiado de planificación turística universitaria</p>
           </div>
         </div>
-        <span class="site-tag">11 Casos Disponibles</span>
+        <span class="site-tag">12 Casos Disponibles</span>
       </div>
 
       <div class="site-container">
         <div class="card selector-box">
-          <h2>Introduce tu número de caso (1 al 11)</h2>
+          <h2>Introduce tu número de caso (1 al 12)</h2>
           <p style="color: var(--text-muted); font-size: 14px; margin-top: 6px;">
             Dependiendo del número asignado a tu grupo, el navegador cargará tu destino, viajeros, presupuesto y contratiempo final.
           </p>
 
           <div class="selector-input-row">
-            <input type="number" id="caseNumberInput" class="case-input" min="1" max="11" placeholder="1-11" />
+            <input type="number" id="caseNumberInput" class="case-input" min="1" max="12" placeholder="1-12" />
             <button class="btn btn-primary" id="btnLoadCase">Cargar Caso →</button>
           </div>
           <div class="error-msg" id="caseError"></div>
@@ -336,8 +336,8 @@ function bindHomeEvents() {
 
   const submit = () => {
     const val = parseInt(input.value, 10);
-    if (isNaN(val) || val < 1 || val > 11) {
-      err.textContent = "Por favor, introduce un número válido entre 1 y 11.";
+    if (isNaN(val) || val < 1 || val > 12) {
+      err.textContent = "Por favor, introduce un número válido entre 1 y 12.";
       return;
     }
     loadCase(val);
@@ -1307,7 +1307,7 @@ function renderResults() {
 
         <div class="actions-footer">
           <button class="btn btn-outline" onclick="loadCase(${c.id})">↻ Repetir Caso ${c.id}</button>
-          <button class="btn btn-primary" onclick="goToHome()">Elegir otro caso (1–11)</button>
+          <button class="btn btn-primary" onclick="goToHome()">Elegir otro caso (1–12)</button>
         </div>
       </div>
     </div>

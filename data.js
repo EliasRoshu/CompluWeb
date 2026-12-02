@@ -1965,5 +1965,182 @@ const CASES = {
         }
       ]
     }
+  },
+
+  12: {
+    id: 12,
+    title: "Dublín - Edimburgo - Glasgow (Caso Extra)",
+    routeCode: "MAD-DUB / GLA-MAD",
+    duration: "7 días, 6 noches",
+    travelersCount: 3,
+    cities: [
+      { name: "Dublín", country: "Irlanda", nights: 3 },
+      { name: "Edimburgo", country: "Escocia", nights: 2 },
+      { name: "Glasgow", country: "Escocia", nights: 1 }
+    ],
+    profile: "Grupo de 3 amigos de 26 años amantes de la música folk, los castillos medievales y la historia celta. Prefieren volar a media mañana para no madrugar demasiado, disfrutan de la comida rápida de pub y mercados callejeros, y valoran conexiones rápidas entre Irlanda y Escocia (vuelo corto + tren) frente al ferry largo de 8 horas.",
+    preferences: {
+      likesEarlyFlight: false,
+      preferredIntercityIds: [2, 3],
+      likesStreetFood: true,
+      likesFineDining: false
+    },
+    maxBudget: 2100,
+    perPersonBudget: 700,
+    flights: [
+      {
+        id: 1,
+        depart: "6:40 – 8:35",
+        returnTime: "21:10 – 0:50",
+        airlines: "Ida: Ryanair · Vuelta: Ryanair",
+        pricePerPerson: 110,
+        totalPrice: 330,
+        inconveniences: ["Madrugón y vuelta tardía", "Sin equipaje facturado"]
+      },
+      {
+        id: 2,
+        depart: "11:20 – 13:15",
+        returnTime: "18:00 – 21:40",
+        airlines: "Ida: Aer Lingus · Vuelta: Iberia",
+        pricePerPerson: 130,
+        totalPrice: 390,
+        inconveniences: ["Horarios muy cómodos"]
+      },
+      {
+        id: 3,
+        depart: "14:45 – 16:40",
+        returnTime: "16:30 – 20:10",
+        airlines: "Ida: Iberia · Vuelta: British Airways",
+        pricePerPerson: 145,
+        totalPrice: 435,
+        inconveniences: ["Precio más elevado"]
+      }
+    ],
+    accommodations: [
+      {
+        id: 1,
+        category: "Hosteles (habitación triple)",
+        details: [
+          { city: "Dublín", desc: "Jacob's Inn Dublin" },
+          { city: "Edimburgo", desc: "Castle Rock Hostel" },
+          { city: "Glasgow", desc: "Euro Hostel Glasgow" }
+        ],
+        pricePerPerson: 210,
+        totalPrice: 630,
+        fitsProfile: true,
+        tag: "Económico y buen ambiente"
+      },
+      {
+        id: 2,
+        category: "Apartamentos (Airbnb / Booking)",
+        details: [
+          { city: "Dublín", desc: "Apartamento 2 dormitorios, 3 camas, 1 baño" },
+          { city: "Edimburgo", desc: "Apartamento céntrico Old Town, 3 camas" },
+          { city: "Glasgow", desc: "Loft moderno cerca de Central Station" }
+        ],
+        pricePerPerson: 245,
+        totalPrice: 735,
+        fitsProfile: true,
+        tag: "Comodidad intermedia"
+      },
+      {
+        id: 3,
+        category: "Hoteles 3–4★",
+        details: [
+          { city: "Dublín", desc: "Maldron Hotel Parnell Square" },
+          { city: "Edimburgo", desc: "Apex Grassmarket Hotel" },
+          { city: "Glasgow", desc: "voco Grand Central Glasgow" }
+        ],
+        pricePerPerson: 290,
+        totalPrice: 870,
+        fitsProfile: false,
+        tag: "Más caro para el perfil"
+      }
+    ],
+    intercity: [
+      {
+        id: 1,
+        legs: [
+          { route: "Dublín → Edimburgo", mode: "Ferry Stena Line + Bus Megabus (8h)" },
+          { route: "Edimburgo → Glasgow", mode: "Autobús Citylink (1h 15m)" }
+        ],
+        pricePerPerson: 42,
+        totalPrice: 126
+      },
+      {
+        id: 2,
+        legs: [
+          { route: "Dublín → Edimburgo", mode: "Vuelo corto Ryanair (1h 05m)" },
+          { route: "Edimburgo → Glasgow", mode: "Tren ScotRail (50m)" }
+        ],
+        pricePerPerson: 58,
+        totalPrice: 174
+      },
+      {
+        id: 3,
+        legs: [
+          { route: "Dublín → Edimburgo", mode: "Vuelo Aer Lingus (1h 05m)" },
+          { route: "Edimburgo → Glasgow", mode: "Traslado privado (1h)" }
+        ],
+        pricePerPerson: 85,
+        totalPrice: 255
+      }
+    ],
+    foodOptions: [
+      { id: 1, title: "Compra cutre de supermercado", desc: "Arroz blanco y macarrones con tomate en la cocina del hostel.", price: 85, type: "super" },
+      { id: 2, title: "Pubs tradicionales y comida callejera", desc: "Fish & chips, meat pies y comida rápida en Temple Bar y Old Town.", price: 185, type: "street" },
+      { id: 3, title: "Restaurantes finos gastronómicos", desc: "Cenas formales de cordero escocés y degustación de whiskies.", price: 370, type: "fine" }
+    ],
+    activities: [
+      {
+        city: "Dublín",
+        options: [
+          { id: "du1", name: "Trinity College y Book of Kells", price: 66 },
+          { id: "du2", name: "Guinness Storehouse", price: 84 },
+          { id: "du3", name: "Excursión a los acantilados de Howth y música folk", price: 36 }
+        ]
+      },
+      {
+        city: "Edimburgo",
+        options: [
+          { id: "ed1", name: "Castillo de Edimburgo", price: 72 },
+          { id: "ed2", name: "Tour subterráneo de Mary King's Close", price: 69 },
+          { id: "ed3", name: "Subida a Arthur's Seat y Palacio de Holyrood", price: 54 }
+        ]
+      },
+      {
+        city: "Glasgow",
+        options: [
+          { id: "gl1", name: "Catedral de Glasgow y Necrópolis", price: 15 },
+          { id: "gl2", name: "Destilería Clydeside", price: 57 },
+          { id: "gl3", name: "Museo Kelvingrove y ruta musical", price: 24 }
+        ]
+      }
+    ],
+    publicTransportCost: 110,
+    incident: {
+      title: "CONTRATIEMPO DE ÚLTIMA HORA 12",
+      description: "Una borrasca atlántica cancela el ferry o retrasa los enlaces entre Irlanda y Escocia, obligando a comprar un enlace alternativo de última hora y pagar una noche de consigna/cena en el aeropuerto por 115€ en total para los 3. ¿Cómo lo vais a solucionar?",
+      quiz: [
+        {
+          text: "Cubrir los 115€ con el colchón de seguridad (210€) para coger el enlace alternativo más rápido y no perder la reserva en Edimburgo.",
+          cost: 115,
+          isCorrect: true,
+          feedback: "¡Perfecto! El colchón de seguridad cubre los 115€ y llegáis a Edimburgo sin perder noches de alojamiento."
+        },
+        {
+          text: "Esperar 48 horas en el puerto de Dublín durmiendo en bancos sin coste.",
+          cost: 180,
+          isCorrect: false,
+          feedback: "Perdéis las 2 noches pagadas en Edimburgo y el ritmo del viaje."
+        },
+        {
+          text: "Contratar una avioneta privada para los 3 por 680€.",
+          cost: 680,
+          isCorrect: false,
+          feedback: "Completamente fuera de presupuesto."
+        }
+      ]
+    }
   }
 };
