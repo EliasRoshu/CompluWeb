@@ -1,7 +1,7 @@
 /* ==========================================================================
    CompluBrowser — Datos de los 12 casos prácticos
-   Casos 1 al 11 extraídos fielmente de los PDFs de la práctica.
-   Caso 12 añadido para completar el rango 1–12 solicitado.
+   Casos 1 al 11 basados en los PDFs de la práctica, con perfiles ampliados
+   (horarios, comida y transporte) y opciones de Complu-Eats.
    ========================================================================== */
 
 const CASES = {
@@ -16,7 +16,13 @@ const CASES = {
       { name: "Bratislava", country: "Eslovaquia", nights: 1 },
       { name: "Budapest", country: "Hungría", nights: 2 }
     ],
-    profile: "Grupo de 4 amigos universitarios queriendo un viaje low-cost, les gusta visitar museos y probar la comida típica.",
+    profile: "Grupo de 4 amigos universitarios queriendo un viaje low-cost. Les gusta visitar museos, probar la comida típica en puestos callejeros y mercados locales, no les importa madrugar para aprovechar el día y prefieren buses o trenes económicos sin lujos.",
+    preferences: {
+      likesEarlyFlight: true,
+      preferredIntercityIds: [1, 3],
+      likesStreetFood: true,
+      likesFineDining: false
+    },
     maxBudget: 2000,
     perPersonBudget: 500,
     flights: [
@@ -27,7 +33,7 @@ const CASES = {
         airlines: "Ida: Ryanair · Vuelta: Wizz Air",
         pricePerPerson: 95,
         totalPrice: 380,
-        inconveniences: ["Madrugón extremo (6:20)", "Llegada de madrugada (0:35)", "Aerolíneas low-cost (sin maleta facturada)"]
+        inconveniences: ["Madrugón extremo (6:20)", "Llegada de madrugada (0:35)", "Low-cost sin maleta facturada"]
       },
       {
         id: 2,
@@ -118,6 +124,11 @@ const CASES = {
         totalPrice: 92
       }
     ],
+    foodOptions: [
+      { id: 1, title: "Compra cutre de supermercado", desc: "Pack gigante de arroz blanco y macarrones con tomate frito para cocinar toda la semana.", price: 90, type: "super" },
+      { id: 2, title: "Comida rápida y puestos callejeros", desc: "Lángos, salchichas vienesa en puestos, mercados locales y comida rápida típica.", price: 180, type: "street" },
+      { id: 3, title: "Restaurantes finos y gastronómicos", desc: "Cenas sentados con menú degustación centroeuropeo y servicio de mesa.", price: 340, type: "fine" }
+    ],
     activities: [
       {
         city: "Viena",
@@ -150,10 +161,10 @@ const CASES = {
       description: "La compañía de autobuses Slovak Lines cancela vuestro trayecto entre Viena y Bratislava por una huelga de conductores. Tenéis que llegar a Bratislava ese mismo día usando otro medio de transporte sin superar los 200€ totales. ¿Cómo lo vais a solucionar?",
       quiz: [
         {
-          text: "Coger el tren regional ÖBB/ZSSK entre Viena y Bratislava (unos 72€ los 4) o barco Twin City Liner económico, llegando el mismo día y muy por debajo de 200€.",
+          text: "Coger el tren regional ÖBB/ZSSK entre Viena y Bratislava (unos 72€ los 4), llegando el mismo día y muy por debajo de 200€.",
           cost: 72,
           isCorrect: true,
-          feedback: "¡Correcto! El tren regional tarda apenas 1 hora, cuesta unos 18€ por persona (72€ total) y soluciona la huelga sin descuadrar el presupuesto."
+          feedback: "¡Correcto! El tren regional tarda apenas 1 hora, cuesta unos 72€ en total y soluciona la huelga sin descuadrar el presupuesto."
         },
         {
           text: "Alquilar una limusina con chófer privado desde Viena hasta Bratislava por 260€ para ir como reyes.",
@@ -165,7 +176,7 @@ const CASES = {
           text: "Hacer autostop por la autopista A4 con las mochilas y esperar que alguien lleve a 4 personas a la vez.",
           cost: 120,
           isCorrect: false,
-          feedback: "Muy arriesgado para 4 personas con equipaje; al final tenéis que pagar un taxi de urgencia por 120€ y llegáis tarde."
+          feedback: "Muy arriesgado para 4 personas con equipaje; al final tenéis que pagar un taxi de urgencia por 120€."
         }
       ]
     }
@@ -182,7 +193,13 @@ const CASES = {
       { name: "Bruselas", country: "Bélgica", nights: 2 },
       { name: "Ámsterdam", country: "Países Bajos", nights: 2 }
     ],
-    profile: "Pareja de 28 años con presupuesto medio, amantes de los museos, la arquitectura, las cafeterías con encanto y les gustaría tener privacidad (habitación privada).",
+    profile: "Pareja de 28 años con presupuesto medio, amantes de los museos, la arquitectura, las cafeterías con encanto y les gustaría tener privacidad (habitación privada). Odian madrugar antes de las 8:00, detestan los autobuses nocturnos largos y disfrutan de cenas en bistrós o restaurantes finos.",
+    preferences: {
+      likesEarlyFlight: false,
+      preferredIntercityIds: [2, 3],
+      likesStreetFood: false,
+      likesFineDining: true
+    },
     maxBudget: 1800,
     perPersonBudget: 900,
     flights: [
@@ -226,7 +243,7 @@ const CASES = {
         pricePerPerson: 355,
         totalPrice: 710,
         fitsProfile: false,
-        tag: "Baño compartido (menos privacidad)"
+        tag: "Baño compartido (sin privacidad)"
       },
       {
         id: 2,
@@ -284,6 +301,11 @@ const CASES = {
         totalPrice: 160
       }
     ],
+    foodOptions: [
+      { id: 1, title: "Compra cutre de supermercado", desc: "Arroz blanco y macarrones con tomate en el apartamento toda la semana.", price: 50, type: "super" },
+      { id: 2, title: "Comida rápida y puestos callejeros", desc: "Gofres, patatas fritas belgas, crepes y comida rápida para llevar.", price: 95, type: "street" },
+      { id: 3, title: "Bistrós y restaurantes con encanto", desc: "Cenas románticas en bistrós parisinos y restaurantes de cocina local.", price: 185, type: "fine" }
+    ],
     activities: [
       {
         city: "París",
@@ -316,7 +338,7 @@ const CASES = {
       description: "Debido a las obras en la vía ferroviaria, los trenes entre Bruselas y Ámsterdam sufren retrasos de 4 horas y suben de precio. Además, el museo que tenían previsto en Ámsterdam cierra por mantenimiento. Tenéis que reorganizar el traslado y sustituir la visita sin pasaros de los 500€. ¿Cómo lo vais a solucionar?",
       quiz: [
         {
-          text: "Cambiar el traslado a FlixBus directo Bruselas–Ámsterdam (unos 45€ los dos) y sustituir el museo cerrado por otro museo disponible de la ciudad o paseo por canales (unos 45€).",
+          text: "Cambiar el traslado a FlixBus directo Bruselas–Ámsterdam (unos 45€ los dos) y sustituir el museo cerrado por otro museo disponible de la ciudad (unos 45€).",
           cost: 90,
           isCorrect: true,
           feedback: "¡Solución perfecta! Evitáis los retrasos ferroviarios, mantenéis el espíritu cultural y gastáis muy por debajo de los 500€."
@@ -348,7 +370,13 @@ const CASES = {
       { name: "Florencia", country: "Italia", nights: 2 },
       { name: "Venecia", country: "Italia", nights: 1 }
     ],
-    profile: "Familia de 4 personas (padres y 2 hijos adolescentes de 14 y 16 años) que buscan lo imprescindible sin gastar una fortuna en restaurantes.",
+    profile: "Familia de 4 personas (padres y 2 hijos adolescentes de 14 y 16 años). Buscan lo imprescindible sin gastar una fortuna en restaurantes (prefieren pizza al corte, paninis y comida callejera italiana), prefieren no madrugar a las 6 de la mañana con adolescentes y valoran viajar en tren antes que en autobús.",
+    preferences: {
+      likesEarlyFlight: false,
+      preferredIntercityIds: [2, 3],
+      likesStreetFood: true,
+      likesFineDining: false
+    },
     maxBudget: 2600,
     perPersonBudget: 650,
     flights: [
@@ -405,7 +433,7 @@ const CASES = {
         pricePerPerson: 220,
         totalPrice: 880,
         fitsProfile: true,
-        tag: "Ideal para cocinar y ahorrar en restaurantes"
+        tag: "Ideal para familia de 4"
       },
       {
         id: 3,
@@ -418,7 +446,7 @@ const CASES = {
         pricePerPerson: 245,
         totalPrice: 980,
         fitsProfile: false,
-        tag: "Más caro y sin cocina"
+        tag: "Más caro para el presupuesto familiar"
       }
     ],
     intercity: [
@@ -449,6 +477,11 @@ const CASES = {
         pricePerPerson: 48.75,
         totalPrice: 195
       }
+    ],
+    foodOptions: [
+      { id: 1, title: "Compra cutre de supermercado", desc: "Arroz y macarrones con tomate de bote para los 4 toda la semana.", price: 110, type: "super" },
+      { id: 2, title: "Pizzerías al corte, paninis y street food", desc: "Porciones de pizza romana, focaccias, helados y comida rápida italiana.", price: 220, type: "street" },
+      { id: 3, title: "Trattorias finas y restaurantes", desc: "Comidas y cenas de varios platos en restaurantes de mantel.", price: 420, type: "fine" }
     ],
     activities: [
       {
@@ -514,7 +547,13 @@ const CASES = {
       { name: "Riga", country: "Letonia", nights: 2 },
       { name: "Tallin", country: "Estonia", nights: 2 }
     ],
-    profile: "Grupo de 3 amigos de 30 años que buscan un viaje cultural diferente, cascos históricos medievales, naturaleza cercana y buena calidad-precio, prefiriendo un apartamento de 2 habitaciones o habitación triple privada.",
+    profile: "Grupo de 3 amigos de 30 años que buscan un viaje cultural diferente, cascos históricos medievales, naturaleza cercana y buena calidad-precio, prefiriendo apartamento de 2 habitaciones o triple privada. Valoran horarios de vuelo cómodos (no volar a la 1 de la madrugada), les encantan los puestos callejeros y tabernas rápidas, y prefieren autobuses ejecutivos o tren frente al bus básico.",
+    preferences: {
+      likesEarlyFlight: false,
+      preferredIntercityIds: [2, 3],
+      likesStreetFood: true,
+      likesFineDining: false
+    },
     maxBudget: 1950,
     perPersonBudget: 650,
     flights: [
@@ -616,6 +655,11 @@ const CASES = {
         totalPrice: 135
       }
     ],
+    foodOptions: [
+      { id: 1, title: "Compra cutre de supermercado", desc: "Arroz y macarrones con tomate para ahorrar al máximo.", price: 85, type: "super" },
+      { id: 2, title: "Mercados callejeros y tabernas rápidas", desc: "Kibinai, sopas bálticas y puestos del Mercado Central de Riga.", price: 165, type: "street" },
+      { id: 3, title: "Restaurantes finos bálticos", desc: "Cenas de cocina nórdica-báltica de autor en los cascos antiguos.", price: 310, type: "fine" }
+    ],
     activities: [
       {
         city: "Vilna",
@@ -648,7 +692,7 @@ const CASES = {
       description: "Una ola de frío inesperado con nevadas tempranas bloquea la excursión al aire libre que tienen cerca de Riga y les obliga a comprar ropa térmica y guantes de urgencia. Tenéis que gastaros 75€ para los 3, ¿cómo lo vais a solucionar?",
       quiz: [
         {
-          text: "Cubrir los 75€ de ropa térmica del colchón de seguridad (195€) y sustituir la excursión bloqueada por una visita cultural cubierta en Riga (como un museo o el Mercado Central).",
+          text: "Cubrir los 75€ de ropa térmica del colchón de seguridad (195€) y sustituir la excursión bloqueada por una visita cultural cubierta en Riga.",
           cost: 75,
           isCorrect: true,
           feedback: "¡Bien resuelto! Usáis el colchón de seguridad para la ropa térmica y salváis el día con un plan bajo techo."
@@ -680,7 +724,13 @@ const CASES = {
       { name: "Coímbra", country: "Portugal", nights: 1 },
       { name: "Lisboa", country: "Portugal", nights: 3 }
     ],
-    profile: "Viajero individual de 25 años que viaja por su cuenta buscando miradores y gastronomía local, con un presupuesto ajustado.",
+    profile: "Viajero individual de 25 años que viaja por su cuenta buscando miradores y gastronomía local callejera (francesinhas rápidas, pastéis de nata y tascas), con presupuesto ajustado. No le importa madrugar para aprovechar los vuelos y se mueve encantado en autobús o tren económico.",
+    preferences: {
+      likesEarlyFlight: true,
+      preferredIntercityIds: [1, 2],
+      likesStreetFood: true,
+      likesFineDining: false
+    },
     maxBudget: 680,
     perPersonBudget: 680,
     flights: [
@@ -782,6 +832,11 @@ const CASES = {
         totalPrice: 48
       }
     ],
+    foodOptions: [
+      { id: 1, title: "Compra cutre de supermercado", desc: "Arroz blanco y macarrones con tomate en el hostel toda la semana.", price: 35, type: "super" },
+      { id: 2, title: "Tascas locales y comida callejera", desc: "Bifanas, pastéis de nata, francesinhas rápidas y mercados.", price: 75, type: "street" },
+      { id: 3, title: "Restaurantes finos portugueses", desc: "Mariscadas y restaurantes de alta cocina portuguesa.", price: 165, type: "fine" }
+    ],
     activities: [
       {
         city: "Oporto",
@@ -814,7 +869,7 @@ const CASES = {
       description: "Mientras el chico está en el Tranvía 28 en Lisboa, sufre un descuido y le roban la cartera con 40€ en efectivo y su tarjeta de transporte recargada. Tiene que bloquear sus tarjetas bancarias, sacar una nueva tarjeta física con abono de 48h por 14€ y reponer el efectivo perdido. Debéis asumir este desajuste de 54€ sin superar los 680€ totales. ¿Cómo lo vais a solucionar?",
       quiz: [
         {
-          text: "Bloquear tarjetas desde el móvil, usar el colchón de seguridad (68€) para cubrir los 54€ (14€ tarjeta + 40€ efectivo) y tirar de miradores gratuitos para no gastar de más.",
+          text: "Bloquear tarjetas desde el móvil, usar el colchón de seguridad (68€) para cubrir los 54€ (14€ tarjeta + 40€ efectivo) y tirar de miradores gratuitos.",
           cost: 54,
           isCorrect: true,
           feedback: "¡Perfecto! El colchón de 68€ cubre exactamente los 54€ del robo y puedes seguir disfrutando Lisboa sin superar los 680€."
@@ -846,7 +901,13 @@ const CASES = {
       { name: "Manchester", country: "Inglaterra", nights: 2 },
       { name: "Liverpool", country: "Inglaterra", nights: 1 }
     ],
-    profile: "Grupo de 4 chicos de 24 años apasionados del fútbol inglés, la música británica y el ambiente pub, que buscan conocer los grandes estadios históricos sin gastar más en lujos.",
+    profile: "Grupo de 4 chicos de 24 años apasionados del fútbol inglés, la música británica y el ambiente pub. Les encanta la comida rápida de pubs y mercados callejeros (fish & chips, burgers), no les gusta perder 5 horas en autobús entre ciudades si pueden ir en tren, y no les importa madrugar para aprovechar el primer día.",
+    preferences: {
+      likesEarlyFlight: true,
+      preferredIntercityIds: [2, 3],
+      likesStreetFood: true,
+      likesFineDining: false
+    },
     maxBudget: 2800,
     perPersonBudget: 700,
     flights: [
@@ -948,6 +1009,11 @@ const CASES = {
         totalPrice: 225
       }
     ],
+    foodOptions: [
+      { id: 1, title: "Compra cutre de supermercado", desc: "Arroz blanco y macarrones con tomate para cenar en la habitación.", price: 110, type: "super" },
+      { id: 2, title: "Pubs, fish & chips y comida callejera", desc: "Comida rápida de pub, Camden Market y burgers entre estadios.", price: 240, type: "street" },
+      { id: 3, title: "Restaurantes finos en Londres", desc: "Restaurantes de lujo en Mayfair y cenas formales.", price: 490, type: "fine" }
+    ],
     activities: [
       {
         city: "Londres",
@@ -980,7 +1046,7 @@ const CASES = {
       description: "La televisión cambia el horario de un partido de copa y el estadio Old Trafford (Manchester) cierra el acceso a las visitas guiadas el día que tenían reservado. ¿Cómo lo vais a solucionar?",
       quiz: [
         {
-          text: "Reprogramar la visita guiada de Old Trafford al otro día disponible en Manchester o visitar el National Football Museum (gratis/económico) + ambiente pub de día de partido (unos 40€ en consumiciones).",
+          text: "Reprogramar la visita guiada de Old Trafford o visitar el National Football Museum + ambiente pub de día de partido (unos 40€ en consumiciones).",
           cost: 40,
           isCorrect: true,
           feedback: "¡Jugada maestra! Aprovecháis el ambiente futbolero real de día de copa sin gastar de más."
@@ -1012,7 +1078,13 @@ const CASES = {
       { name: "Mykonos", country: "Grecia", nights: 2 },
       { name: "Santorini", country: "Grecia", nights: 2 }
     ],
-    profile: "Pareja recién casada celebrando su luna de miel. Buscan hoteles con encanto, cenas románticas, atardeceres y paseos culturales, sin necesidad de lujos extremos de 5 estrellas.",
+    profile: "Pareja recién casada celebrando su luna de miel. Buscan hoteles con encanto, cenas románticas en buenos restaurantes con vistas, atardeceres y paseos culturales. Prefieren evitar vuelos nocturnos de madrugada o ferris lentos de 5 horas, y no quieren comer de supermercado en su luna de miel.",
+    preferences: {
+      likesEarlyFlight: true,
+      preferredIntercityIds: [1, 3],
+      likesStreetFood: false,
+      likesFineDining: true
+    },
     maxBudget: 2500,
     perPersonBudget: 1250,
     flights: [
@@ -1114,6 +1186,11 @@ const CASES = {
         totalPrice: 260
       }
     ],
+    foodOptions: [
+      { id: 1, title: "Compra cutre de supermercado", desc: "Arroz blanco y macarrones con tomate en plena luna de miel.", price: 55, type: "super" },
+      { id: 2, title: "Gyros y comida rápida callejera", desc: "Puestos de gyros, souvlaki rápido y snacks frente al mar.", price: 120, type: "street" },
+      { id: 3, title: "Cenas románticas y restaurantes con vistas", desc: "Tabernas griegas selectas y cenas al atardecer en la caldera.", price: 250, type: "fine" }
+    ],
     activities: [
       {
         city: "Atenas",
@@ -1146,7 +1223,7 @@ const CASES = {
       description: "Hay un fuerte temporal de viento en el mar Egeo y se cancelan todos los ferries rápidos entre Mykonos y Santorini durante 24 horas. Tienen que buscar una alternativa para llegar a Santorini o reajustar la estancia sin pasarse del presupuesto. ¿Cómo lo vais a solucionar?",
       quiz: [
         {
-          text: "Coger un ferry convencional grande (Blue Star, más estable ante el viento) o vuelo corto vía Atenas usando parte del colchón de seguridad (unos 140€ los dos) y avisar al hotel de Santorini.",
+          text: "Coger un ferry convencional grande (Blue Star, más estable ante el viento) usando parte del colchón de seguridad (unos 140€ los dos) y avisar al hotel de Santorini.",
           cost: 140,
           isCorrect: true,
           feedback: "¡Excelente! Los ferries convencionales suelen operar cuando los rápidos cancelan, y el colchón de 250€ lo cubre sin problemas."
@@ -1178,7 +1255,13 @@ const CASES = {
       { name: "Estocolmo", country: "Suecia", nights: 2 },
       { name: "Helsinki", country: "Finlandia", nights: 2 }
     ],
-    profile: "2 amigas de 35 años amantes del diseño escandinavo, la arquitectura moderna, los museos y los paseos por fiordos y archipiélagos. Buscan hoteles cómodos y céntricos, pero optimizan sus gastos en comida y transporte.",
+    profile: "2 amigas de 35 años amantes del diseño escandinavo, la arquitectura moderna, los museos y los paseos por fiordos. Buscan hoteles cómodos y céntricos, pero optimizan gastos en comida (prefieren street food nórdico y mercados rápidos antes que restaurantes caros), evitan madrugones extremos y ni locas hacen 27 horas en autobús.",
+    preferences: {
+      likesEarlyFlight: false,
+      preferredIntercityIds: [2, 3],
+      likesStreetFood: true,
+      likesFineDining: false
+    },
     maxBudget: 2400,
     perPersonBudget: 1200,
     flights: [
@@ -1280,6 +1363,11 @@ const CASES = {
         totalPrice: 46
       }
     ],
+    foodOptions: [
+      { id: 1, title: "Compra cutre de supermercado", desc: "Arroz blanco y macarrones con tomate para llevar en tupper.", price: 70, type: "super" },
+      { id: 2, title: "Mercados nórdicos y comida rápida", desc: "Puestos de salmón en mercados cubiertos, bollos de canela y comida rápida.", price: 150, type: "street" },
+      { id: 3, title: "Restaurantes finos escandinavos", desc: "Alta cocina nórdica en locales de diseño (precios muy elevados).", price: 340, type: "fine" }
+    ],
     activities: [
       {
         city: "Oslo",
@@ -1312,7 +1400,7 @@ const CASES = {
       description: "Hay una avería técnica en el tren directo entre Oslo y Estocolmo, el trayecto se sustituye por autobús y llega 3 horas tarde, haciendo que pierdan una visita pagada en Estocolmo y obligando a cenar por el camino. ¿Cómo lo vais a solucionar?",
       quiz: [
         {
-          text: "Reclamar la compensación/cambio de hora del museo en Estocolmo para el día siguiente y cenar algo económico en ruta usando el colchón de seguridad (unos 45€ entre las dos).",
+          text: "Reclamar el cambio de hora del museo en Estocolmo para el día siguiente y cenar algo económico en ruta usando el colchón de seguridad (unos 45€ entre las dos).",
           cost: 45,
           isCorrect: true,
           feedback: "¡Muy bien! En Escandinavia suelen reubicar entradas ante retrasos ferroviarios justificados y la cena rápida se cubre fácil con el colchón."
@@ -1345,7 +1433,13 @@ const CASES = {
       { name: "Sighișoara", country: "Rumania", nights: 1 },
       { name: "Cluj-Napoca", country: "Rumania", nights: 2 }
     ],
-    profile: "2 amigas de 27 años apasionadas por el ocultismo, la magia negra, las leyendas de vampiros, las brujas medievales y los lugares encantados. Buscan alojamientos céntricos con estética gótica o tradicional y tours nocturnos especializados.",
+    profile: "2 amigas de 27 años apasionadas por el ocultismo, la magia negra, las leyendas de vampiros y tours nocturnos especializados. Como salen hasta tarde en tours de misterio, odian madrugar a las 6 de la mañana, les encantan las tabernas temáticas y comida callejera transilvana, y prefieren viajar en tren por los Cárpatos antes que en minibús.",
+    preferences: {
+      likesEarlyFlight: false,
+      preferredIntercityIds: [2, 3],
+      likesStreetFood: true,
+      likesFineDining: false
+    },
     maxBudget: 1300,
     perPersonBudget: 650,
     flights: [
@@ -1453,6 +1547,11 @@ const CASES = {
         totalPrice: 110
       }
     ],
+    foodOptions: [
+      { id: 1, title: "Compra cutre de supermercado", desc: "Arroz y macarrones con tomate para cenar rápido en la pensión.", price: 50, type: "super" },
+      { id: 2, title: "Puestos callejeros y comida rápida local", desc: "Mici, covrigi, kürtőskalács y tabernas rápidas de Transilvania.", price: 105, type: "street" },
+      { id: 3, title: "Restaurantes finos de temática gótica", desc: "Cenas formales de varios platos en restaurantes históricos.", price: 210, type: "fine" }
+    ],
     activities: [
       {
         city: "Bucarest",
@@ -1496,7 +1595,7 @@ const CASES = {
           text: "Usar el colchón de seguridad (130€) + el reembolso del tour (70€) para contratar al conductor privado al día siguiente y no perder la experiencia paranormal estrella del viaje.",
           cost: 60,
           isCorrect: true,
-          feedback: "¡Genial! Con el reembolso del tour (70€) el sobrecoste neto es de solo 60€ (o 130€ cubiertos por el colchón), salvando el plan más esperado."
+          feedback: "¡Genial! Con el reembolso del tour (70€) el sobrecoste neto es de solo 60€, salvando el plan más esperado."
         },
         {
           text: "Adentrarse solas en el bosque a medianoche durante la tormenta eléctrica sin guía ni transporte.",
@@ -1525,7 +1624,13 @@ const CASES = {
       { name: "Breslavia", country: "Polonia", nights: 1 },
       { name: "Cracovia", country: "Polonia", nights: 2 }
     ],
-    profile: "Pareja de historiadores de 40 años apasionados por la historia contemporánea. Buscan hoteles funcionales y bien comunicados, y priorizan invertir el presupuesto en museos, archivos y visitas guiadas especializadas.",
+    profile: "Pareja de historiadores de 40 años apasionados por la historia contemporánea. Buscan hoteles funcionales y bien comunicados, priorizan museos y visitas guiadas, prefieren vuelos a media mañana para no madrugar, viajan cómodos en tren o transporte directo y disfrutan comiendo en restaurantes tradicionales tranquilos (aunque también aceptan comida rápida si van justos).",
+    preferences: {
+      likesEarlyFlight: false,
+      preferredIntercityIds: [2, 3],
+      likesStreetFood: false,
+      likesFineDining: true
+    },
     maxBudget: 1600,
     perPersonBudget: 800,
     flights: [
@@ -1627,6 +1732,11 @@ const CASES = {
         totalPrice: 105
       }
     ],
+    foodOptions: [
+      { id: 1, title: "Compra cutre de supermercado", desc: "Arroz blanco y macarrones con tomate para ahorrar.", price: 50, type: "super" },
+      { id: 2, title: "Currywurst, zapiekanki y bares lácteos", desc: "Comida rápida tradicional alemana y polaca entre museos.", price: 100, type: "street" },
+      { id: 3, title: "Restaurantes históricos y tradicionales", desc: "Comidas tranquilas con servicio de mesa y cocina centroeuropea.", price: 185, type: "fine" }
+    ],
     activities: [
       {
         city: "Berlín",
@@ -1691,7 +1801,13 @@ const CASES = {
       { name: "Mostar", country: "Bosnia y Herzegovina", nights: 1 },
       { name: "Kotor", country: "Montenegro", nights: 2 }
     ],
-    profile: "Grupo de 4 amigos de 22 años con ganas de fiesta, excursiones en barco y buen ambiente juvenil. Buscan apartamentos compartidos o habitaciones cuádruples en party hostels para ahorrar en alojamiento y destinar más dinero al ocio nocturno.",
+    profile: "Grupo de 4 amigos de 22 años con ganas de fiesta, excursiones en barco y ambiente juvenil en party hostels. Como salen de fiesta cada noche, prefieren no madrugar a las 6:30 para el vuelo, les encanta cenar comida rápida callejera (cevapi, burek, pizza) antes de salir y se mueven sin problema en autobús entre ciudades.",
+    preferences: {
+      likesEarlyFlight: false,
+      preferredIntercityIds: [1, 2],
+      likesStreetFood: true,
+      likesFineDining: false
+    },
     maxBudget: 2200,
     perPersonBudget: 550,
     flights: [
@@ -1793,6 +1909,11 @@ const CASES = {
         totalPrice: 240
       }
     ],
+    foodOptions: [
+      { id: 1, title: "Compra cutre de supermercado", desc: "Arroz blanco y macarrones con tomate antes de salir de fiesta.", price: 100, type: "super" },
+      { id: 2, title: "Cevapi, burek y comida rápida callejera", desc: "Puestos balcánicos rápidos, pizzas nocturnas y comida callejera.", price: 200, type: "street" },
+      { id: 3, title: "Restaurantes finos de marisco", desc: "Cenas largas de etiqueta frente al puerto deportivo.", price: 410, type: "fine" }
+    ],
     activities: [
       {
         city: "Split",
@@ -1857,7 +1978,13 @@ const CASES = {
       { name: "Edimburgo", country: "Escocia", nights: 2 },
       { name: "Glasgow", country: "Escocia", nights: 1 }
     ],
-    profile: "Grupo de 3 amigos de 26 años amantes de la música folk, los castillos medievales, la historia celta y las rutas de naturaleza. Buscan buena relación calidad-precio sin lujos.",
+    profile: "Grupo de 3 amigos de 26 años amantes de la música folk, los castillos medievales y la historia celta. Prefieren volar a media mañana para no madrugar demasiado, disfrutan de la comida rápida de pub y mercados callejeros, y valoran conexiones rápidas entre Irlanda y Escocia (vuelo corto + tren) frente al ferry largo de 8 horas.",
+    preferences: {
+      likesEarlyFlight: false,
+      preferredIntercityIds: [2, 3],
+      likesStreetFood: true,
+      likesFineDining: false
+    },
     maxBudget: 2100,
     perPersonBudget: 700,
     flights: [
@@ -1958,6 +2085,11 @@ const CASES = {
         pricePerPerson: 85,
         totalPrice: 255
       }
+    ],
+    foodOptions: [
+      { id: 1, title: "Compra cutre de supermercado", desc: "Arroz blanco y macarrones con tomate en la cocina del hostel.", price: 85, type: "super" },
+      { id: 2, title: "Pubs tradicionales y comida callejera", desc: "Fish & chips, meat pies y comida rápida en Temple Bar y Old Town.", price: 185, type: "street" },
+      { id: 3, title: "Restaurantes finos gastronómicos", desc: "Cenas formales de cordero escocés y degustación de whiskies.", price: 370, type: "fine" }
     ],
     activities: [
       {

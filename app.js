@@ -9,9 +9,10 @@ const STEPS = [
   { id: "compluomio", label: "3. Compluomio", url: "https://www.compluomio.es/trayectos", tab: "Compluomio", icon: "🚆" },
   { id: "complooking", label: "4. Complooking", url: "https://www.complooking.es/alojamientos", tab: "Complooking", icon: "🏨" },
   { id: "complumetro", label: "5. Transporte", url: "https://www.complumetro.es/abonos", tab: "CompluMetro", icon: "🚇" },
-  { id: "complutatis", label: "6. Complutatis", url: "https://www.complutatis.es/actividades", tab: "Complutatis", icon: "🎟️" },
-  { id: "simulation", label: "7. Viaje e Imprevisto", url: "https://www.complumaps.es/en-ruta", tab: "Simulación", icon: "🗺️" },
-  { id: "results", label: "8. Puntuación", url: "https://practica.ucm.es/rutas/evaluacion", tab: "Resultado Final", icon: "🏆" }
+  { id: "complueats", label: "6. Complu-Eats", url: "https://www.complu-eats.es/comidas", tab: "Complu-Eats", icon: "🍔" },
+  { id: "complutatis", label: "7. Complutatis", url: "https://www.complutatis.es/actividades", tab: "Complutatis", icon: "🎟️" },
+  { id: "simulation", label: "8. Viaje e Imprevisto", url: "https://www.complumaps.es/en-ruta", tab: "Simulación", icon: "🗺️" },
+  { id: "results", label: "9. Puntuación", url: "https://practica.ucm.es/rutas/evaluacion", tab: "Resultado Final", icon: "🏆" }
 ];
 
 const LOGOS = {
@@ -21,10 +22,13 @@ const LOGOS = {
   compluomio: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 11h16"/><path d="M12 3v8"/><circle cx="8.5" cy="15" r="1"/><circle cx="15.5" cy="15" r="1"/><path d="M8 18l-2 3M16 18l2 3"/></svg>`,
   complooking: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FEBB02" stroke-width="2.2"><path d="M3 21V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14"/><path d="M3 14h18"/><path d="M7 10h2M15 10h2"/><path d="M9 21v-4a3 3 0 0 1 6 0v4"/></svg>`,
   complumetro: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 15V9l4 4 4-4v6"/></svg>`,
+  complueats: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#06C167" stroke-width="2.2"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>`,
   complutatis: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2M13 17v2M13 11v2"/></svg>`,
   simulation: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>`,
   results: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FDE047" stroke-width="2"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>`
 };
+
+const SIM_STEP_IDX = 8;
 
 let state = createInitialState();
 
@@ -35,12 +39,16 @@ function createInitialState() {
     caseId: null,
     selectedFlightId: null,
     flightWaited: false,
-    flightWaitResult: null, // { type: 'down' | 'up' | 'same', label: string, multiplier: number }
-    flightPrices: null, // array of adjusted totalPrices
+    flightWaitResult: null,
+    flightPrices: null,
     selectedIntercityId: null,
+    intercityWaited: false,
+    intercityWaitResult: null,
+    intercityPrices: null,
     selectedAccommodationId: null,
     publicTransportChoice: null, // 'pay' | 'risk'
-    publicTransportCaught: null, // boolean (determined at simulation)
+    publicTransportCaught: null,
+    selectedFoodId: null,
     selectedActivities: {}, // { cityName: [actId1, actId2] }
     selectedIncidentIndex: null
   };
@@ -66,8 +74,9 @@ function getFlightTotalCost() {
 function getIntercityTotalCost() {
   const c = getCurrentCase();
   if (!c || !state.selectedIntercityId) return 0;
-  const opt = c.intercity.find(o => o.id === state.selectedIntercityId);
-  return opt ? opt.totalPrice : 0;
+  const idx = c.intercity.findIndex(o => o.id === state.selectedIntercityId);
+  if (idx === -1) return 0;
+  return state.intercityPrices ? state.intercityPrices[idx] : c.intercity[idx].totalPrice;
 }
 
 function getAccommodationTotalCost() {
@@ -83,6 +92,13 @@ function getPublicTransportActualCost() {
   if (state.publicTransportChoice === "pay") return c.publicTransportCost;
   if (state.publicTransportCaught === true) return c.publicTransportCost * 2;
   return 0;
+}
+
+function getFoodTotalCost() {
+  const c = getCurrentCase();
+  if (!c || !state.selectedFoodId) return 0;
+  const opt = c.foodOptions.find(o => o.id === state.selectedFoodId);
+  return opt ? opt.price : 0;
 }
 
 function getActivitiesTotalCost() {
@@ -111,6 +127,7 @@ function getPreIncidentSpent() {
     getIntercityTotalCost() +
     getAccommodationTotalCost() +
     (state.publicTransportChoice === "pay" ? getCurrentCase().publicTransportCost : 0) +
+    getFoodTotalCost() +
     getActivitiesTotalCost()
   );
 }
@@ -121,9 +138,29 @@ function getFinalTotalSpent() {
     getIntercityTotalCost() +
     getAccommodationTotalCost() +
     getPublicTransportActualCost() +
+    getFoodTotalCost() +
     getActivitiesTotalCost() +
     getIncidentCost()
   );
+}
+
+/* ==========================================================================
+   Wait 2 Days Helper (70% +15%, 30% -10%)
+   ========================================================================== */
+
+function rollWaitTwoDays(noun) {
+  if (Math.random() < 0.30) {
+    return {
+      type: "down",
+      multiplier: 0.90,
+      label: `¡Chollo! Los precios de ${noun} han bajado un 10%.`
+    };
+  }
+  return {
+    type: "up",
+    multiplier: 1.15,
+    label: `¡Mala suerte! La demanda ha subido y los precios de ${noun} cuestan un 15% más.`
+  };
 }
 
 /* ==========================================================================
@@ -151,7 +188,7 @@ function renderChrome() {
     if (idx > state.maxReachedStepIndex) return "";
     const isActive = idx === state.currentStepIndex;
     const isCompleted = idx < state.currentStepIndex && idx > 0;
-    const clickable = idx > 0 && idx <= state.maxReachedStepIndex && state.currentStepIndex < 7;
+    const clickable = idx > 0 && idx <= state.maxReachedStepIndex && state.currentStepIndex < SIM_STEP_IDX;
     return `
       <button class="browser-tab ${isActive ? "active" : ""} ${isCompleted ? "completed" : ""}"
               ${clickable ? `onclick="goToStep(${idx})"` : ""}>
@@ -162,8 +199,8 @@ function renderChrome() {
   }).join("");
 
   // Nav buttons
-  document.getElementById("btnBack").disabled = state.currentStepIndex <= 1 || state.currentStepIndex >= 7;
-  document.getElementById("btnForward").disabled = state.currentStepIndex >= state.maxReachedStepIndex || state.currentStepIndex === 0 || state.currentStepIndex >= 7;
+  document.getElementById("btnBack").disabled = state.currentStepIndex <= 1 || state.currentStepIndex >= SIM_STEP_IDX;
+  document.getElementById("btnForward").disabled = state.currentStepIndex >= state.maxReachedStepIndex || state.currentStepIndex === 0 || state.currentStepIndex >= SIM_STEP_IDX;
 
   // URL bar
   let url = step.url;
@@ -177,7 +214,7 @@ function renderChrome() {
   if (c && state.currentStepIndex > 0) {
     budgetPill.hidden = false;
     stepper.hidden = false;
-    const spent = state.currentStepIndex >= 7 ? getFinalTotalSpent() : getPreIncidentSpent();
+    const spent = state.currentStepIndex >= SIM_STEP_IDX ? getFinalTotalSpent() : getPreIncidentSpent();
     const cushion = Math.round(c.maxBudget * 0.1);
     const maxBeforeIncident = c.maxBudget - cushion;
 
@@ -188,7 +225,7 @@ function renderChrome() {
     budgetPill.className = "budget-pill";
     if (spent > c.maxBudget) {
       budgetPill.classList.add("danger");
-    } else if (state.currentStepIndex < 7 && spent > maxBeforeIncident) {
+    } else if (state.currentStepIndex < SIM_STEP_IDX && spent > maxBeforeIncident) {
       budgetPill.classList.add("warning");
     }
 
@@ -231,6 +268,9 @@ function render() {
       break;
     case "complumetro":
       vp.innerHTML = renderComplumetro();
+      break;
+    case "complueats":
+      vp.innerHTML = renderComplueats();
       break;
     case "complutatis":
       vp.innerHTML = renderComplutatis();
@@ -312,7 +352,6 @@ function bindHomeEvents() {
 function loadCase(num) {
   state = createInitialState();
   state.caseId = num;
-  // Pre-init activities map
   CASES[num].activities.forEach(a => {
     state.selectedActivities[a.city] = [];
   });
@@ -339,7 +378,7 @@ function renderBriefing() {
             <p>${c.title} · ${c.duration}</p>
           </div>
         </div>
-        <span class="site-tag">Solo lectura · Fase 1 de 6</span>
+        <span class="site-tag">Solo lectura · Fase 1 de 7</span>
       </div>
 
       <div class="site-container">
@@ -367,14 +406,14 @@ function renderBriefing() {
         </div>
 
         <div class="card">
-          <h3 style="margin-bottom: 8px; font-size: 16px;">🧳 Perfil y Gustos de los Viajeros</h3>
+          <h3 style="margin-bottom: 8px; font-size: 16px;">🧳 Perfil, Horarios y Gustos de los Viajeros</h3>
           <p style="font-size: 15px; color: #334155;">${c.profile}</p>
         </div>
 
         <div class="alert-box alert-warning">
           <span>⚠️</span>
           <div>
-            <strong>Cuestión obligatoria:</strong> Debéis reservar obligatoriamente el <strong>10% del presupuesto (${formatEur(cushion)})</strong> sin gastar durante la planificación para cubrir posibles contratiempos durante el viaje.
+            <strong>Cuestión obligatoria:</strong> Debéis reservar obligatoriamente el <strong>10% del presupuesto (${formatEur(cushion)})</strong> sin gastar durante la planificación para cubrir posibles contratiempos. Además, vuestras elecciones deben encajar con el perfil y gustos del grupo para lograr la máxima satisfacción.
           </div>
         </div>
 
@@ -387,7 +426,7 @@ function renderBriefing() {
 }
 
 /* ==========================================================================
-   Sección 2: Compludreams (Vuelos + Esperar 2 días)
+   Sección 2: Compludreams (Vuelos + Esperar 2 días: 70% +15% / 30% -10%)
    ========================================================================== */
 
 function renderCompludreams() {
@@ -395,10 +434,10 @@ function renderCompludreams() {
 
   let waitBanner = "";
   if (state.flightWaitResult) {
-    const cls = state.flightWaitResult.type === "down" ? "alert-success" : state.flightWaitResult.type === "up" ? "alert-danger" : "alert-info";
+    const cls = state.flightWaitResult.type === "down" ? "alert-success" : "alert-danger";
     waitBanner = `
       <div class="alert-box ${cls}">
-        <span>${state.flightWaitResult.type === "down" ? "📉" : state.flightWaitResult.type === "up" ? "📈" : "⚖️"}</span>
+        <span>${state.flightWaitResult.type === "down" ? "📉" : "📈"}</span>
         <div>
           <strong>Resultado tras esperar 2 días:</strong> ${state.flightWaitResult.label}
         </div>
@@ -453,7 +492,7 @@ function renderCompludreams() {
       <div class="site-container">
         <div class="section-intro">
           <h2>Elige tus vuelos de ida y vuelta</h2>
-          <p>Puedes comprar ya al precio actual, o arriesgarte a esperar un par de días (20% bajan un 10%, 60% suben un 15%, 30% se quedan igual).</p>
+          <p>Puedes comprar ya al precio actual, o arriesgarte a esperar un par de días (<strong>30% bajan un 10%</strong>, <strong>70% suben un 15%</strong>).</p>
         </div>
 
         ${waitBanner}
@@ -483,17 +522,7 @@ function selectFlight(id) {
 function waitForFlights() {
   if (state.flightWaited) return;
   const c = getCurrentCase();
-  // Weights: 20% down 10%, 60% up 15%, 30% same (total weight 110)
-  const roll = Math.random() * 110;
-  let result;
-  if (roll < 20) {
-    result = { type: "down", multiplier: 0.9, label: "¡Chollo! Los vuelos han bajado un 10%." };
-  } else if (roll < 80) {
-    result = { type: "up", multiplier: 1.15, label: "¡Mala suerte! La demanda ha subido y los vuelos cuestan un 15% más." };
-  } else {
-    result = { type: "same", multiplier: 1.0, label: "El mercado ni se ha inmutado: los precios se quedan exactamente igual." };
-  }
-
+  const result = rollWaitTwoDays("los vuelos");
   state.flightWaited = true;
   state.flightWaitResult = result;
   state.flightPrices = c.flights.map(f => Math.round(f.totalPrice * result.multiplier * 100) / 100);
@@ -501,21 +530,42 @@ function waitForFlights() {
 }
 
 /* ==========================================================================
-   Sección 3: Compluomio (Transporte entre ciudades)
+   Sección 3: Compluomio (Transporte entre ciudades + Esperar 2 días)
    ========================================================================== */
 
 function renderCompluomio() {
   const c = getCurrentCase();
 
-  const cards = c.intercity.map(opt => {
+  let waitBanner = "";
+  if (state.intercityWaitResult) {
+    const cls = state.intercityWaitResult.type === "down" ? "alert-success" : "alert-danger";
+    waitBanner = `
+      <div class="alert-box ${cls}">
+        <span>${state.intercityWaitResult.type === "down" ? "📉" : "📈"}</span>
+        <div>
+          <strong>Resultado tras esperar 2 días:</strong> ${state.intercityWaitResult.label}
+        </div>
+      </div>
+    `;
+  }
+
+  const cards = c.intercity.map((opt, idx) => {
     const selected = state.selectedIntercityId === opt.id;
+    const currentTotal = state.intercityPrices ? state.intercityPrices[idx] : opt.totalPrice;
+    const currentPP = Math.round((currentTotal / c.travelersCount) * 100) / 100;
+    const changed = state.intercityWaited && currentTotal !== opt.totalPrice;
+    const priceCls = currentTotal < opt.totalPrice ? "price-changed-down" : currentTotal > opt.totalPrice ? "price-changed-up" : "";
+
     return `
       <div class="option-card ${selected ? "selected" : ""}" onclick="selectIntercity(${opt.id})">
         <div class="option-top">
           <div class="option-title">Opción ${opt.id} · Combinación de trayectos</div>
           <div class="option-price-box">
-            <div class="price-total">${formatEur(opt.totalPrice)}</div>
-            <div class="price-pp">${formatEur(opt.pricePerPerson)} / persona</div>
+            <div class="price-total ${priceCls}">
+              ${changed ? `<span class="old-price">${formatEur(opt.totalPrice)}</span>` : ""}
+              ${formatEur(currentTotal)}
+            </div>
+            <div class="price-pp">${formatEur(currentPP)} / persona</div>
           </div>
         </div>
         <div class="sub-grid">
@@ -546,8 +596,10 @@ function renderCompluomio() {
       <div class="site-container">
         <div class="section-intro">
           <h2>Selecciona el transporte entre ciudades</h2>
-          <p>Elige una de las 3 combinaciones disponibles para conectar todas las paradas de tu ruta.</p>
+          <p>Elige una combinación o prueba a esperar un par de días para ver si bajan los billetes (<strong>30% bajan un 10%</strong>, <strong>70% suben un 15%</strong>).</p>
         </div>
+
+        ${waitBanner}
 
         <div class="options-grid">
           ${cards}
@@ -555,6 +607,9 @@ function renderCompluomio() {
 
         <div class="actions-footer">
           <button class="btn btn-outline" onclick="goToStep(2)">← Volver</button>
+          <button class="btn btn-wait" onclick="waitForIntercity()" ${state.intercityWaited ? "disabled" : ""}>
+            ⏳ ${state.intercityWaited ? "Ya esperaste 2 días" : "Esperar un par de días"}
+          </button>
           <button class="btn btn-omio" onclick="goToStep(4)" ${!state.selectedIntercityId ? "disabled" : ""}>
             Confirmar transporte e ir a Complooking →
           </button>
@@ -566,6 +621,16 @@ function renderCompluomio() {
 
 function selectIntercity(id) {
   state.selectedIntercityId = id;
+  render();
+}
+
+function waitForIntercity() {
+  if (state.intercityWaited) return;
+  const c = getCurrentCase();
+  const result = rollWaitTwoDays("los trayectos entre ciudades");
+  state.intercityWaited = true;
+  state.intercityWaitResult = result;
+  state.intercityPrices = c.intercity.map(o => Math.round(o.totalPrice * result.multiplier * 100) / 100);
   render();
 }
 
@@ -705,7 +770,7 @@ function renderComplumetro() {
         <div class="actions-footer">
           <button class="btn btn-outline" onclick="goToStep(4)">← Volver</button>
           <button class="btn btn-metro" onclick="goToStep(6)" ${!state.publicTransportChoice ? "disabled" : ""}>
-            Continuar a Complutatis →
+            Continuar a Complu-Eats →
           </button>
         </div>
       </div>
@@ -719,7 +784,125 @@ function selectPublicTransport(choice) {
 }
 
 /* ==========================================================================
-   Sección 6: Complutatis (Free tour obligatorio + 2 actividades por ciudad)
+   Sección 6: Complu-Eats (Comida del viaje)
+   ========================================================================== */
+
+function getFoodSatisfactionInfo(foodType, prefs) {
+  if (foodType === "super") {
+    return {
+      delta: -15,
+      badge: "Baja la satisfacción (-)",
+      badgeCls: "tag-warn",
+      summary: "Comer arroz y macarrones con tomate de bote toda la semana redujo la satisfacción del grupo."
+    };
+  }
+  if (foodType === "street") {
+    if (prefs.likesStreetFood) {
+      return {
+        delta: 10,
+        badge: "Encaja con el perfil (+)",
+        badgeCls: "tag-good",
+        summary: "La comida rápida y puestos callejeros encantaron al grupo según su perfil."
+      };
+    }
+    return {
+      delta: 0,
+      badge: "Satisfacción neutra (~)",
+      badgeCls: "tag-info",
+      summary: "Comida rápida y callejera: opción práctica con satisfacción neutra para este perfil."
+    };
+  }
+  // fine dining
+  if (prefs.likesFineDining) {
+    return {
+      delta: 15,
+      badge: "Sube la satisfacción (+)",
+      badgeCls: "tag-good",
+      summary: "Los restaurantes finos cumplieron las expectativas gastronómicas del viaje y subieron la satisfacción."
+    };
+  }
+  return {
+    delta: 0,
+    badge: "Satisfacción neutra (caro)",
+    badgeCls: "tag-info",
+    summary: "Restaurantes finos: buena comida, aunque no era una prioridad en el perfil del grupo."
+  };
+}
+
+function renderComplueats() {
+  const c = getCurrentCase();
+
+  const cards = c.foodOptions.map(opt => {
+    const selected = state.selectedFoodId === opt.id;
+    const perPerson = Math.round((opt.price / c.travelersCount) * 100) / 100;
+    const icon = opt.type === "super" ? "🍝" : opt.type === "street" ? "🌮" : "🍷";
+    const tagText = opt.type === "super"
+      ? "Opción cutre · Baja satisfacción"
+      : opt.type === "street"
+      ? "Opción callejera · Satisfacción según perfil"
+      : "Opción gourmet · Sube satisfacción si el perfil lo pide";
+    const tagCls = opt.type === "super" ? "tag-warn" : "tag-info";
+
+    return `
+      <div class="option-card ${selected ? "selected" : ""}" onclick="selectFood(${opt.id})">
+        <div class="option-top">
+          <div>
+            <div class="option-title">${icon} Opción ${opt.id} · ${opt.title}</div>
+            <p style="font-size: 13.5px; color: #475569; margin-top: 4px;">${opt.desc}</p>
+          </div>
+          <div class="option-price-box">
+            <div class="price-total">${formatEur(opt.price)}</div>
+            <div class="price-pp">${formatEur(perPerson)} / persona (7 días)</div>
+          </div>
+        </div>
+        <div class="tags-row">
+          <span class="tag ${tagCls}">${tagText}</span>
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  return `
+    <div class="theme-complueats">
+      <div class="site-header">
+        <div class="site-brand">
+          <div class="site-logo">${LOGOS.complueats}</div>
+          <div>
+            <h1>Complu-Eats</h1>
+            <p>Plan de comidas y bebidas para todo el viaje</p>
+          </div>
+        </div>
+        <span class="site-tag">${c.travelersCount} ${c.travelersCount === 1 ? "comensal" : "comensales"}</span>
+      </div>
+
+      <div class="site-container">
+        <div class="section-intro">
+          <h2>¿Qué van a comer los viajeros durante los 7 días?</h2>
+          <p>Tu elección afectará al presupuesto y a la <strong>satisfacción del viaje</strong>. Ten en cuenta el perfil: <em>"${c.profile}"</em></p>
+        </div>
+
+        <div class="options-grid">
+          ${cards}
+        </div>
+
+        <div class="actions-footer">
+          <button class="btn btn-outline" onclick="goToStep(5)">← Volver</button>
+          <button class="btn btn-eats" onclick="goToStep(7)" ${!state.selectedFoodId ? "disabled" : ""}>
+            Confirmar comidas e ir a Complutatis →
+          </button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function selectFood(id) {
+  state.selectedFoodId = id;
+  render();
+}
+
+/* ==========================================================================
+   Sección 7: Complutatis (Free tour obligatorio + 2 actividades por ciudad)
    ========================================================================== */
 
 function renderComplutatis() {
@@ -790,7 +973,7 @@ function renderComplutatis() {
         ${blocks}
 
         <div class="actions-footer">
-          <button class="btn btn-outline" onclick="goToStep(5)">← Volver</button>
+          <button class="btn btn-outline" onclick="goToStep(6)">← Volver</button>
           <button class="btn btn-tatis" onclick="startSimulation()" ${!allCitiesValid ? "disabled" : ""}>
             ¡Iniciar el viaje! →
           </button>
@@ -807,7 +990,7 @@ function toggleActivity(city, actId) {
     list.splice(idx, 1);
   } else {
     if (list.length >= 2) {
-      list.shift(); // Replace oldest if already 2
+      list.shift();
     }
     list.push(actId);
   }
@@ -816,15 +999,14 @@ function toggleActivity(city, actId) {
 }
 
 function startSimulation() {
-  const c = getCurrentCase();
   if (state.publicTransportChoice === "risk" && state.publicTransportCaught === null) {
     state.publicTransportCaught = Math.random() < 0.85;
   }
-  goToStep(7);
+  goToStep(8);
 }
 
 /* ==========================================================================
-   Sección 7: Simulación del viaje e Imprevisto (Tipo Test)
+   Sección 8: Simulación del viaje e Imprevisto (Tipo Test)
    ========================================================================== */
 
 function renderSimulation() {
@@ -908,7 +1090,7 @@ function renderSimulation() {
         </div>
 
         <div class="actions-footer">
-          <button class="btn btn-primary" onclick="goToStep(8)" ${state.selectedIncidentIndex === null ? "disabled" : ""}>
+          <button class="btn btn-primary" onclick="goToStep(9)" ${state.selectedIncidentIndex === null ? "disabled" : ""}>
             Ver desenlace y puntuación final →
           </button>
         </div>
@@ -923,7 +1105,7 @@ function selectIncidentOption(idx) {
 }
 
 /* ==========================================================================
-   Sección 8: Resultado Final y Puntuación
+   Sección 9: Resultado Final y Puntuación
    ========================================================================== */
 
 function renderResults() {
@@ -938,58 +1120,93 @@ function renderResults() {
   const accOpt = c.accommodations.find(a => a.id === state.selectedAccommodationId);
   const accCost = getAccommodationTotalCost();
   const ptCost = getPublicTransportActualCost();
+  const foodOpt = c.foodOptions.find(f => f.id === state.selectedFoodId);
+  const foodCost = getFoodTotalCost();
   const actCost = getActivitiesTotalCost();
   const incOpt = c.incident.quiz[state.selectedIncidentIndex];
   const incCost = incOpt.cost;
 
-  // Compute score out of 100
+  // Score calculation (100 pts total: 55 pts presupuesto/planificación + 45 pts satisfacción/perfil)
   let score = 0;
   const checks = [];
 
-  // 1. Under total budget (40 pts)
+  // 1. Presupuesto total (30 pts)
   if (finalTotal <= c.maxBudget) {
-    score += 40;
+    score += 30;
     checks.push({ ok: true, text: `Presupuesto total respetado (${formatEur(finalTotal)} / ${formatEur(c.maxBudget)}). Has ahorrado ${formatEur(remaining)}.` });
   } else {
     checks.push({ ok: false, text: `Te has pasado del presupuesto máximo por ${formatEur(finalTotal - c.maxBudget)}.` });
   }
 
-  // 2. Respected 10% safety cushion before incident (20 pts)
+  // 2. Colchón 10% (15 pts)
   if (preIncident <= c.maxBudget - cushion) {
-    score += 20;
+    score += 15;
     checks.push({ ok: true, text: `Reservaste el colchón obligatorio del 10% (${formatEur(cushion)}) antes del imprevisto.` });
   } else {
     checks.push({ ok: false, text: `No dejaste libre el 10% de colchón (${formatEur(cushion)}) antes de los imprevistos.` });
   }
 
-  // 3. Solved incident correctly (25 pts)
+  // 3. Contratiempo (15 pts)
   if (incOpt.isCorrect) {
-    score += 25;
+    score += 15;
     checks.push({ ok: true, text: `Contratiempo bien resuelto: ${incOpt.feedback}` });
   } else {
     checks.push({ ok: false, text: `Mala solución al contratiempo: ${incOpt.feedback}` });
   }
 
-  // 4. Profile fit + public transport (15 pts)
+  // 4. Satisfacción: Vuelos y horario (10 pts)
+  const flightFits = c.preferences.likesEarlyFlight || state.selectedFlightId !== 1;
+  if (flightFits) {
+    score += 10;
+    checks.push({ ok: true, text: "Horario de vuelos acorde a las preferencias de descanso del grupo." });
+  } else {
+    checks.push({ ok: false, text: "Elegiste el vuelo de madrugón extremo pese a que el grupo prefiere no madrugar (baja la satisfacción)." });
+  }
+
+  // 5. Satisfacción: Transporte entre ciudades (10 pts)
+  const intercityFits = c.preferences.preferredIntercityIds.includes(state.selectedIntercityId);
+  if (intercityFits) {
+    score += 10;
+    checks.push({ ok: true, text: "Transporte entre ciudades cómodo y adaptado al perfil del grupo." });
+  } else {
+    checks.push({ ok: false, text: "El transporte entre ciudades elegido no encaja con la comodidad/rapidez que buscaba el grupo (baja la satisfacción)." });
+  }
+
+  // 6. Satisfacción: Alojamiento (10 pts)
   if (accOpt && accOpt.fitsProfile) {
     score += 10;
     checks.push({ ok: true, text: `El alojamiento elegido (${accOpt.category}) encaja con el perfil del grupo.` });
   } else {
-    checks.push({ ok: false, text: `El alojamiento elegido (${accOpt ? accOpt.category : ""}) no encaja del todo con el perfil del grupo.` });
+    checks.push({ ok: false, text: `El alojamiento elegido (${accOpt ? accOpt.category : ""}) no encaja con el perfil del grupo (baja la satisfacción).` });
   }
 
-  if (state.publicTransportChoice === "pay" || !state.publicTransportCaught) {
+  // 7. Satisfacción: Comida Complu-Eats (10 pts max)
+  const foodInfo = foodOpt ? getFoodSatisfactionInfo(foodOpt.type, c.preferences) : { delta: 0, summary: "" };
+  if (foodInfo.delta > 0) {
+    score += 10;
+    checks.push({ ok: true, text: `Complu-Eats: ${foodInfo.summary}` });
+  } else if (foodInfo.delta === 0) {
     score += 5;
-    checks.push({ ok: true, text: state.publicTransportChoice === "pay" ? "Pagaste el transporte público sin multas." : "¡Tuviste suerte y no te pillaron sin billete!" });
+    checks.push({ ok: true, text: `Complu-Eats: ${foodInfo.summary}` });
   } else {
+    checks.push({ ok: false, text: `Complu-Eats: ${foodInfo.summary}` });
+  }
+
+  // 8. Transporte público (no penalty if paid or lucky; -5 if caught)
+  if (state.publicTransportChoice === "pay") {
+    checks.push({ ok: true, text: "Pagaste el transporte público sin multas." });
+  } else if (!state.publicTransportCaught) {
+    checks.push({ ok: true, text: "¡Tuviste suerte sin billete y no te pillaron!" });
+  } else {
+    score = Math.max(0, score - 5);
     checks.push({ ok: false, text: `Te pillaron sin billete y pagaste multa doble (${formatEur(ptCost)}).` });
   }
 
   const bannerCls = score >= 80 ? "score-good" : score >= 50 ? "score-mid" : "score-bad";
   const verdict =
-    score >= 85 ? "¡Viaje de Matrícula de Honor!" :
-    score >= 65 ? "¡Buen viaje, práctica aprobada!" :
-    score >= 45 ? "Viaje accidentado, presupuesto al límite" :
+    score >= 90 ? "¡Viaje de Matrícula de Honor!" :
+    score >= 70 ? "¡Buen viaje, práctica aprobada!" :
+    score >= 50 ? "Viaje aceptable, pero con puntos mejorables" :
     "Viaje fallido: necesitas replanificar";
 
   return `
@@ -1030,17 +1247,17 @@ function renderResults() {
           </thead>
           <tbody>
             <tr>
-              <td><strong>Vuelos</strong></td>
-              <td>Opción ${state.selectedFlightId} ${state.flightWaited ? `(${state.flightWaitResult.type === "down" ? "-10% tras esperar" : state.flightWaitResult.type === "up" ? "+15% tras esperar" : "sin cambios tras esperar"})` : "(compra directa)"}</td>
+              <td><strong>Vuelos (Compludreams)</strong></td>
+              <td>Opción ${state.selectedFlightId} ${state.flightWaited ? `(${state.flightWaitResult.type === "down" ? "-10% tras esperar" : "+15% tras esperar"})` : "(compra directa)"}</td>
               <td style="text-align: right;">${formatEur(flightCost)}</td>
             </tr>
             <tr>
-              <td><strong>Transporte entre ciudades</strong></td>
-              <td>Opción ${state.selectedIntercityId}</td>
+              <td><strong>Transporte entre ciudades (Compluomio)</strong></td>
+              <td>Opción ${state.selectedIntercityId} ${state.intercityWaited ? `(${state.intercityWaitResult.type === "down" ? "-10% tras esperar" : "+15% tras esperar"})` : "(compra directa)"}</td>
               <td style="text-align: right;">${formatEur(intercityCost)}</td>
             </tr>
             <tr>
-              <td><strong>Alojamiento</strong></td>
+              <td><strong>Alojamiento (Complooking)</strong></td>
               <td>${accOpt ? accOpt.category : ""}</td>
               <td style="text-align: right;">${formatEur(accCost)}</td>
             </tr>
@@ -1050,7 +1267,12 @@ function renderResults() {
               <td style="text-align: right;">${formatEur(ptCost)}</td>
             </tr>
             <tr>
-              <td><strong>Visitas y actividades</strong></td>
+              <td><strong>Comidas y bebidas (Complu-Eats)</strong></td>
+              <td>${foodOpt ? foodOpt.title : ""}</td>
+              <td style="text-align: right;">${formatEur(foodCost)}</td>
+            </tr>
+            <tr>
+              <td><strong>Visitas y actividades (Complutatis)</strong></td>
               <td>Free tours + 2 actividades por ciudad</td>
               <td style="text-align: right;">${formatEur(actCost)}</td>
             </tr>
@@ -1072,7 +1294,7 @@ function renderResults() {
         </table>
 
         <div class="card">
-          <h3 style="margin-bottom: 12px; font-size: 16px;">📋 Desglose de valoración</h3>
+          <h3 style="margin-bottom: 12px; font-size: 16px;">📋 Desglose de presupuesto y satisfacción</h3>
           <div style="display: grid; gap: 8px;">
             ${checks.map(ch => `
               <div style="display: flex; gap: 10px; align-items: flex-start; font-size: 14px; color: ${ch.ok ? "#065f46" : "#991b1b"};">
@@ -1102,13 +1324,13 @@ function goToHome() {
    ========================================================================== */
 
 document.getElementById("btnBack").addEventListener("click", () => {
-  if (state.currentStepIndex > 1 && state.currentStepIndex < 7) {
+  if (state.currentStepIndex > 1 && state.currentStepIndex < SIM_STEP_IDX) {
     goToStep(state.currentStepIndex - 1);
   }
 });
 
 document.getElementById("btnForward").addEventListener("click", () => {
-  if (state.currentStepIndex < state.maxReachedStepIndex && state.currentStepIndex > 0 && state.currentStepIndex < 7) {
+  if (state.currentStepIndex < state.maxReachedStepIndex && state.currentStepIndex > 0 && state.currentStepIndex < SIM_STEP_IDX) {
     goToStep(state.currentStepIndex + 1);
   }
 });

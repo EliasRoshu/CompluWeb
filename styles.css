@@ -341,7 +341,7 @@ body {
   background: linear-gradient(135deg, #7f1d1d 0%, #b91c1c 100%);
 }
 
-/* CompluDreams (eDreams parody) */
+/* Compludreams (eDreams parody) */
 .theme-compludreams .site-header {
   background: linear-gradient(135deg, #1e1b4b 0%, #4338ca 55%, #0ea5e9 100%);
 }
@@ -360,6 +360,12 @@ body {
 /* CompluMetro (Public Transport) */
 .theme-complumetro .site-header {
   background: linear-gradient(135deg, #064e3b 0%, #0d9488 100%);
+}
+
+/* Complu-Eats (Uber Eats parody) */
+.theme-complueats .site-header {
+  background: linear-gradient(135deg, #0f172a 0%, #111827 70%, #064e3b 100%);
+  border-bottom: 4px solid #06c167;
 }
 
 /* Complutatis (Civitatis parody) */
@@ -524,6 +530,9 @@ body {
 .btn-tatis { background: #f70759; color: #ffffff; }
 .btn-tatis:hover:not(:disabled) { background: #d1054a; }
 
+.btn-eats { background: #06c167; color: #0f172a; font-weight: 700; }
+.btn-eats:hover:not(:disabled) { background: #05a357; color: #ffffff; }
+
 .btn-outline {
   background: #ffffff;
   color: #334155;
@@ -563,9 +572,10 @@ body {
   box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
 }
 
-.theme-compludreams .option-card.selected { border-color: #4338ca; background: #eef2ff; }
+.theme-CompluScanner .option-card.selected { border-color: #4338ca; background: #eef2ff; }
 .theme-compluomio .option-card.selected { border-color: #f97316; background: #fff7ed; }
 .theme-complooking .option-card.selected { border-color: #003580; background: #eff6ff; }
+.theme-complueats .option-card.selected { border-color: #06c167; background: #ecfdf5; }
 .theme-complutatis .option-card.selected { border-color: #f70759; background: #fff1f2; }
 
 .option-top {
