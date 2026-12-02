@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CompluBrowser — Simulador de Planificación de Rutas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="desktop-bg">
+    <div class="browser-window" id="browserWindow">
+      <!-- Window Title Bar & Tabs -->
+      <header class="browser-chrome">
+        <div class="browser-top-row">
+          <div class="window-controls" aria-hidden="true">
+            <span class="dot dot-red"></span>
+            <span class="dot dot-yellow"></span>
+            <span class="dot dot-green"></span>
+          </div>
+          <div class="browser-tabs" id="browserTabs">
+            <!-- Tabs rendered dynamically -->
+          </div>
+          <div class="browser-badge" title="Modo Práctica Universitaria">
+            <span>🎓 UCM Práctica</span>
+          </div>
+        </div>
+
+        <!-- Address & Navigation Bar -->
+        <div class="browser-nav-row">
+          <div class="nav-buttons">
+            <button class="nav-btn" id="btnBack" title="Atrás" disabled>◀</button>
+            <button class="nav-btn" id="btnForward" title="Adelante" disabled>▶</button>
+            <button class="nav-btn" id="btnReload" title="Recargar página">↻</button>
+            <button class="nav-btn" id="btnHome" title="Volver al selector de casos">⌂</button>
+          </div>
+          <div class="address-bar">
+            <span class="lock-icon" id="lockIcon">🔒</span>
+            <span class="url-text" id="urlText">https://practica.ucm.es/rutas/inicio</span>
+          </div>
+          <div class="budget-pill" id="budgetPill" hidden>
+            <span class="budget-label">Gastado:</span>
+            <span class="budget-value" id="budgetSpent">0€</span>
+            <span class="budget-sep">/</span>
+            <span class="budget-max" id="budgetMax">0€</span>
+            <span class="budget-cushion" id="budgetCushion" title="Colchón obligatorio del 10%"></span>
+          </div>
+        </div>
+
+        <!-- Progress Stepper -->
+        <div class="journey-stepper" id="journeyStepper" hidden>
+          <!-- Steps rendered dynamically -->
+        </div>
+      </header>
+
+      <!-- Main Web Viewport -->
+      <main class="browser-viewport" id="viewport">
+        <!-- Active pseudo-website content rendered here -->
+      </main>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
